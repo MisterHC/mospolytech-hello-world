@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самостоятельная работа: Приветствие с именем</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+
+        /* Header — белый фон, тёмный текст */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: #ffffff;
+            color: #1e2a3e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .logo-container img {
+            height: 70px;
+            width: auto;
+            border-radius: 10px;
+            /* убираем лишние стили — логотип на белом фоне */
+        }
+
+        .title-container {
+            flex-grow: 1;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2c3e50;
+        }
+
+        .spacer {
+            width: 300px;
+        }
+
+        /* Main (остаётся без изменений) */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-image: radial-gradient(#bbb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .dynamic-box {
+            text-align: center;
+            background: rgb(18, 18, 18);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        p.description {
+            margin-bottom: 20px;
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* Поле ввода */
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 20px;
+            justify-content: center;
+        }
+
+        #nameInput {
+            flex: 2;
+            min-width: 200px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+            background: #2a2a2a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        #nameInput:focus {
+            background: #3a3a3a;
+            box-shadow: 0 0 0 2px #3498db;
+        }
+
+        /* Кнопка */
+        .btn-fancy {
+            padding: 14px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f39c12, #d35400);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-fancy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #e67e22, #b03a2e);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); box-shadow: 0 10px 30px rgba(230,126,34,0.4); }
+            100% { transform: scale(1); }
+        }
+
+        /* Эффект печати */
+        #dynamic-text {
+            margin-top: 40px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3498db;
+            min-height: 90px;
+            letter-spacing: 1px;
+            overflow: hidden;
+            border-right: .15em solid #3498db;
+            white-space: nowrap;
+            margin-left: auto;
+            margin-right: auto;
+            animation: typing 2.5s steps(30, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3498db; }
+        }
+
+        /* Конфетти */
+        .confetti-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: confetti-fall 2s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); opacity: 0; }
+        }
+
+        /* Footer (без изменений) */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-size: 16px;
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 680px) {
+            header { flex-direction: column; gap: 15px; }
+            .spacer { display: none; }
+            .dynamic-box { padding: 30px; }
+            #dynamic-text { font-size: 1.4rem; white-space: normal; word-break: break-word; animation: none; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="мос политех.jpg" alt="Логотип МосПолитеха">
+    </div>
+    <div class="title-container">
+        Самостоятельная работа «Hello, World!»
+    </div>
+    <div class="spacer"></div>
+</header>
+
+<main id="main-content">
+    <div class="dynamic-box">
+        <h2>Персонализированное приветствие</h2>
+        <p class="description">Введите ваше имя и нажмите кнопку</p>
+        
+        <div class="input-group">
+            <input type="text" id="nameInput" placeholder="Например, Александр" autocomplete="off">
+            <button class="btn-fancy" id="greetBtn">Сказать Hello!</button>
+        </div>
+        
+        <div id="dynamic-text"></div>
+    </div>
+</main>
+
+<footer>
+    задание для самостоятельной работы
+</footer>
+
+<script>
+    const nameInput = document.getElementById('nameInput');
+    const greetBtn = document.getElementById('greetBtn');
+    const textElement = document.getElementById('dynamic-text');
+    const mainContent = document.getElementById('main-content');
+
+    function typeTextWithEffect(message, color) {
+        if (window.typeTimeout) clearTimeout(window.typeTimeout);
+        textElement.textContent = '';
+        textElement.style.borderRight = '.15em solid #3498db';
+        textElement.style.color = color || '#3498db';
+        
+        let index = 0;
+        const speed = 70;
+        
+        function type() {
+            if (index < message.length) {
+                textElement.textContent += message[index];
+                index++;
+                window.typeTimeout = setTimeout(type, speed);
+            } else {
+                setTimeout(() => {
+                    textElement.style.borderRight = 'none';
+                }, 1000);
+            }
+        }
+        type();
+    }
+
+    function generatePersonalGreeting() {
+        let userName = nameInput.value.trim();
+        let greetingMessage = '';
+        
+        if (userName === "") {
+            greetingMessage = "🌍 Hello, World! 🌟";
+        } else {
+            const safeName = userName.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+            greetingMessage = `👋 Hello, World, ${safeName}! 🎉`;
+        }
+        
+        const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+        typeTextWithEffect(greetingMessage, randomColor);
+        throwConfetti(mainContent);
+    }
+    
+    function throwConfetti(parent) {
+        const particleCount = 100;
+        const colors = ["#f1c40f", "#e67e22", "#3498db", "#9b59b6", "#2ecc71"];
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'confetti-particle';
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const size = Math.random() * 10 + 5 + 'px';
+            const startX = Math.random() * 100 + '%';
+            const startY = '-10px';
+            const dx = (Math.random() - 0.5) * 400 + 'px';
+            const dy = (Math.random() * 1000) + 500 + 'px';
+            const dr = Math.random() * 720 + 'deg';
+
+            particle.style.background = color;
+            particle.style.width = size;
+            particle.style.height = size;
+            particle.style.left = startX;
+            particle.style.top = startY;
+            particle.style.setProperty('--dx', dx);
+            particle.style.setProperty('--dy', dy);
+            particle.style.setProperty('--dr', dr);
+            particle.style.animationDelay = Math.random() * 1.5 + 's';
+
+            parent.appendChild(particle);
+            setTimeout(() => particle.remove(), 3500);
+        }
+    }
+    
+    greetBtn.addEventListener('click', generatePersonalGreeting);
+    nameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') generatePersonalGreeting();
+    });
+    
+    textElement.textContent = '✨ Введите имя и нажмите кнопку ✨';
+    textElement.style.borderRight = 'none';
+</script>
+</body>
+</html>
